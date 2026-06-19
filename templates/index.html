@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sleek dashboard to track and share BigQuery Release Notes, with integrated X (Twitter) drafting.">
+    <title>BigQuery Release Pulse</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/google-cloud.png">
+</head>
+<body>
+    <div class="container">
+        <!-- App Header -->
+        <header>
+            <div class="logo-section">
+                <h1 id="app-title">
+                    <i data-lucide="database" class="logo-icon"></i>
+                    BigQuery Release Pulse
+                </h1>
+                <p>Track the latest updates, announcements, and issues in BigQuery. Select updates to compose and share drafts on X (Twitter).</p>
+            </div>
+            
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh release notes">
+                    <i data-lucide="rotate-cw" class="btn-icon"></i>
+                    <span>Refresh Feed</span>
+                </button>
+                <div class="meta-info">
+                    <i data-lucide="clock" size="14"></i>
+                    <span id="last-updated-text">Updating...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search and Filters Section -->
+        <section class="controls-card">
+            <!-- Search bar -->
+            <div class="search-wrapper">
+                <input type="text" id="search-input" class="search-input" placeholder="Search updates (e.g. Gemini, autonomous, tables)...">
+                <i data-lucide="search" class="search-icon"></i>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-group">
+                <span class="filter-label">Filter By:</span>
+                <button class="tag-btn active" data-type="all">All</button>
+                <button class="tag-btn" data-type="feature">Features</button>
+                <button class="tag-btn" data-type="announcement">Announcements</button>
+                <button class="tag-btn" data-type="issue">Issues</button>
+                <button class="tag-btn" data-type="deprecation">Deprecations</button>
+                <button class="tag-btn" data-type="general">General</button>
+            </div>
+        </section>
+
+        <!-- Main Timeline / Release Notes Feed -->
+        <main id="timeline-container" class="timeline-section">
+            <!-- Loading state skeleton -->
+            <div class="loading-timeline" id="loading-state">
+                <div class="loading-pulse">
+                    <div class="spinner-center"></div>
+                </div>
+                <p>Fetching latest release notes from Google Cloud...</p>
+            </div>
+            
+            <!-- Cards will be dynamically rendered here by app.js -->
+        </main>
+    </div>
+
+    <!-- Floating Bulk Selection Bar -->
+    <div id="selection-bar" class="selection-bar">
+        <div class="selection-info">
+            <span id="selected-count">0</span> updates selected
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <button id="bulk-tweet-btn" class="btn btn-primary btn-sm">
+                <i data-lucide="twitter"></i>
+                Tweet Selection
+            </button>
+            <button id="clear-selection-btn" class="btn btn-sm">
+                Clear
+            </button>
+        </div>
+    </div>
+
+    <!-- Tweet Editor Modal -->
+    <div id="tweet-modal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <span class="modal-title">Compose Tweet</span>
+                <button class="modal-close" id="close-modal-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tweet-avatar">BQ</div>
+                <div class="tweet-editor-wrapper">
+                    <div class="tweet-author-info">
+                        <span class="tweet-author-name">BigQuery Release Pulse</span>
+                        <span class="tweet-author-handle">@BigQueryPulse</span>
+                    </div>
+                    <textarea id="tweet-textarea" class="tweet-textarea" placeholder="What's happening?"></textarea>
+                    
+                    <!-- Hashtag Suggestions -->
+                    <div class="hashtag-suggestions" id="hashtag-suggestions">
+                        <span class="hashtag-chip" data-tag="#BigQuery">#BigQuery</span>
+                        <span class="hashtag-chip" data-tag="#GoogleCloud">#GoogleCloud</span>
+                        <span class="hashtag-chip" data-tag="#GCP">#GCP</span>
+                        <span class="hashtag-chip" data-tag="#DataEngineering">#DataEngineering</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="char-counter-wrapper">
+                    <svg class="char-counter-ring" width="28" height="28">
+                        <circle class="bg" cx="14" cy="14" r="10" />
+                        <circle class="progress" id="char-progress-ring" cx="14" cy="14" r="10" />
+                    </svg>
+                    <span id="char-counter-text" class="char-count">280</span>
+                </div>
+                <button id="copy-tweet-btn" class="btn btn-outline-primary" title="Copy tweet content to clipboard">
+                    <i data-lucide="copy"></i>
+                    Copy Text
+                </button>
+                <button id="share-tweet-btn" class="btn btn-primary">
+                    <i data-lucide="external-link"></i>
+                    Post to X
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Frontend Logic -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
