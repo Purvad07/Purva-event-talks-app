@@ -249,6 +249,10 @@ function renderNotes() {
                     <i data-lucide="link" size="14"></i>
                     <span>Link</span>
                 </button>
+                <button class="btn btn-sm btn-outline-primary" onclick="copyCardText(${originalIndex})" title="Copy update text to clipboard">
+                    <i data-lucide="copy" size="14"></i>
+                    <span>Copy Text</span>
+                </button>
                 <button class="btn btn-sm btn-primary" onclick="openSingleTweet(${originalIndex})" title="Compose X tweet for this update">
                     <i data-lucide="twitter" size="14"></i>
                     <span>Draft Tweet</span>
@@ -310,6 +314,18 @@ function copyCardLink(link) {
         .then(() => showToast('Link copied to clipboard!', 'success'))
         .catch(() => showToast('Failed to copy link', 'error'));
 }
+
+// Copy update text to clipboard
+window.copyCardText = function(index) {
+    const note = allNotes[index];
+    if (!note || !note.plain_text) {
+        showToast('Text not available', 'error');
+        return;
+    }
+    navigator.clipboard.writeText(note.plain_text)
+        .then(() => showToast('Update text copied to clipboard!', 'success'))
+        .catch(() => showToast('Failed to copy text', 'error'));
+};
 
 // Toggle checkbox selector
 window.toggleSelectNote = function(index) {
